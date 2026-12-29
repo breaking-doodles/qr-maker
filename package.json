@@ -1,0 +1,14 @@
+{
+  "name": "qr-maker",
+  "private": true,
+  "version": "1.0.0",
+  "description": "亂入中QR Code 產生器",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/preview.mjs",
+    "test": "node --test",
+    "brand:check": "node ../doodle-brand/tools/brand-check.mjs",
+    "brand:sync": "node ../doodle-brand/tools/brand-check.mjs --sync",
+    "brand:accept": "node ../doodle-brand/tools/brand-check.mjs --accept"
+  }
+}

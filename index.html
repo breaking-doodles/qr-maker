@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>亂入中QR Code 產生器</title>
+  <meta name="description" content="貼上網址，下載有 Logo 或吉祥物的 QR Code。">
+  <meta name="theme-color" content="#40c2c2">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="亂入中 Breaking Doodles">
+  <meta property="og:url" content="https://breaking-doodles.github.io/qr-maker/">
+  <meta property="og:title" content="亂入中QR Code 產生器">
+  <meta property="og:description" content="貼上網址，下載有 Logo 或吉祥物的 QR Code。">
+  <meta property="og:image" content="https://breaking-doodles.github.io/qr-maker/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="亂入中QR Code 產生器預覽圖">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/kit.css">
+  <link rel="stylesheet" href="styles/tool.css">
+</head>
+<body>
+  <header class="kit-header">
+    <img src="assets/logo/logo-mark.svg" alt="">
+    <img src="assets/logo/wordmark-zh.svg" alt="亂入中">
+    <img class="arrow" src="assets/shapes/arrow-long.svg" alt="">
+    <h1 class="kit-title">QR Code 產生器</h1>
+    <a class="kit-back" href="/doodle-portal/">回入口網站</a>
+  </header>
+  <main class="tool">
+    <section class="panel kit-panel" aria-label="QR Code 設定">
+      <fieldset>
+        <legend class="kit-section"><span>01</span>網址</legend>
+        <div class="presets" role="group" aria-label="快速帶入">
+          <span>快速帶入</span>
+          <button type="button" class="kit-option" id="wall">塗鴉牆</button>
+          <button type="button" class="kit-option" id="photo">吉祥物合照</button>
+        </div>
+        <label class="field kit-label" for="url">網址（必填）<input class="kit-input" id="url" inputmode="url" spellcheck="false" placeholder="example.com" required></label>
+      </fieldset>
+      <fieldset>
+        <legend class="kit-section"><span>02</span>中間圖案</legend>
+        <div class="marks" id="marks">
+          <label class="kit-option"><input type="radio" name="mark" value="" checked><span>不放</span></label>
+        </div>
+        <p id="hint" role="status"></p>
+      </fieldset>
+      <fieldset>
+        <legend class="kit-section"><span>03</span>配色</legend>
+        <div class="colors" id="colors"></div>
+      </fieldset>
+      <fieldset>
+        <legend class="kit-section"><span>04</span>PNG 尺寸</legend>
+        <div class="sizes">
+          <label class="kit-option"><input type="radio" name="size" value="1024"><span>1024 px</span></label>
+          <label class="kit-option"><input type="radio" name="size" value="2048" checked><span>2048 px</span></label>
+          <label class="kit-option"><input type="radio" name="size" value="4096"><span>4096 px</span></label>
+        </div>
+      </fieldset>
+      <p class="error" role="status"></p>
+    </section>
+    <section class="preview kit-stage" aria-label="即時預覽">
+      <div class="info"><h2>即時預覽</h2><span id="meta"></span></div>
+      <canvas width="2048" height="2048" aria-label="QR Code 預覽"></canvas>
+      <div class="kit-empty" aria-hidden="true">請依提示修正後再試，才能產生 QR Code。</div>
+      <div class="actions">
+        <button type="button" class="kit-button is-primary" id="download-png" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下載 PNG
+        </button>
+        <button type="button" class="kit-button" id="download-svg" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下載 SVG
+        </button>
+        <button type="button" class="kit-button" id="copy" disabled hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製圖片
+        </button>
+      </div>
+      <p id="copy-status" class="copy-status" role="status"></p>
+    </section>
+  </main>
+  <footer class="kit-footer">展覽「亂入中 Breaking Doodles」　使用前請先用手機掃碼確認網址。</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
