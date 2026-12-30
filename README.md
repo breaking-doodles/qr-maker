@@ -75,6 +75,7 @@ npm test     # 執行檢查
 qr-maker/
 ├── export.js            # ★ 尺寸計算與 SVG 輸出
 ├── app.js               # ★ 介面操作、快速帶入、下載與複製
+├── year.js              # 頁尾年份自動顯示今年，從 doodle-brand 複製
 ├── qr.js                # 共用 QR 繪製程式，從 doodle-brand 複製，不要直接改
 ├── qrcode.js            # QR Code 產生程式（MIT 授權），從 doodle-brand 複製，不要直接改
 ├── index.html           # 頁面，含連結分享用的 meta 標籤
