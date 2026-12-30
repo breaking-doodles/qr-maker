@@ -173,6 +173,7 @@ canvas {
   width: min(100%, 540px);
   gap: 10px;
 }
+.tip { flex: 0 0 100%; margin: 0; font-weight: 700; font-size: 15px; text-align: center; }
 .actions .kit-button {
   flex: 1 1 132px;
   min-width: 0;
