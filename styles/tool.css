@@ -84,15 +84,15 @@ legend span { margin-right: 16px; }
 }
 .sizes .kit-option { white-space: nowrap; }
 
-/* 提示與錯誤訊息 */
-:is(#hint, .error):not(:empty) {
+/* 錯誤訊息 */
+.error:not(:empty) {
   border-left: 4px solid var(--pink);
   padding-left: 10px;
   margin: 8px 0 0;
   font-size: 14px;
   font-weight: 700;
 }
-:is(#hint, .error):empty { margin: 0; }
+.error:empty { margin: 0; }
 .kit-empty { display: none; }
 
 /* 右側即時預覽舞台 */

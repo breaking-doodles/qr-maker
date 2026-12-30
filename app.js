@@ -6,7 +6,6 @@ const panel = document.querySelector(".panel");
 const urlInput = get("url");
 const marksGroup = get("marks");
 const colorsGroup = get("colors");
-const hintEl = get("hint");
 const metaEl = get("meta");
 const errorEl = document.querySelector(".error");
 const copyStatusEl = get("copy-status");
@@ -146,8 +145,6 @@ async function update() {
   const color = qrColors[selected("color")] || qrColors.black;
   const size = Number(selected("size")) || 2048;
 
-  const hintText = mark || color !== qrColors.black ? "使用前請先用手機掃一次" : "";
-  if (hintEl.textContent !== hintText) hintEl.textContent = hintText;
   metaEl.textContent = `${size} × ${size} px · 容錯 ${mark ? "H" : "M"}`;
 
   if (!href) {
