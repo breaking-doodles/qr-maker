@@ -1,7 +1,9 @@
+// 提供 app.js 計算 PNG 版面、產生檔名和組合 SVG。中間圖案的尺寸跟 qr.js 共用同一套算法。
 import { markLayout, qrColors } from "./qr.js";
 
 export const sizes = [1024, 2048, 4096];
 
+// SVG 座標最多留兩位小數，轉回數字可去掉小數尾端多餘的零。
 const fmt = (n) => String(Number(n.toFixed(2)) || 0);
 
 // 計算整數格大小與置中位移，確保輸出正好是 size × size 且四邊至少四格留白。
@@ -12,6 +14,7 @@ export function qrLayout(size, count) {
   if (!Number.isInteger(count) || count <= 0) {
     throw new RangeError("QR Code 格數必須是正整數。");
   }
+  // count 只算圖案本身。每個方向的兩端各留 4 格，所以分母要加 8。
   const cell = Math.floor(size / (count + 8));
   if (cell < 1) {
     throw new RangeError("輸出尺寸太小，無法容納 QR Code。");
@@ -21,6 +24,7 @@ export function qrLayout(size, count) {
   return { cell, side, offset };
 }
 
+// 網址放進 SVG 標題前要先跳脫，避免特殊字元被當成 XML 標記。
 export function escapeXml(text) {
   return String(text).replace(/[&<>"']/g, (ch) => {
     switch (ch) {
@@ -45,6 +49,7 @@ export function qrFileName(href, ext = "png") {
 }
 
 // 清理並調整外部 SVG 成為可內嵌的巢狀 <svg>，不留外部命名空間或原尺寸。
+// 只用在專案內可信任的素材。圖案內部會原樣保留，這裡沒有過濾腳本。
 export function embedSvgMark(svgText, { x, y, width, height }) {
   if (typeof svgText !== "string") {
     throw new Error("圖案內容必須是 SVG 字串。");
@@ -77,6 +82,7 @@ export function embedSvgMark(svgText, { x, y, width, height }) {
   return `${open}${body}</svg>`;
 }
 
+// 回傳完整的 SVG 字串。每格預設用 10 個單位，跟頁面選的 PNG 尺寸無關。
 export function buildSvg(qr, { color = qrColors.black, href = "", mark = null, cell = 10 } = {}) {
   if (!Number.isFinite(cell) || cell <= 0) {
     throw new RangeError("每格尺寸必須是正數。");
@@ -111,6 +117,7 @@ export function buildSvg(qr, { color = qrColors.black, href = "", mark = null, c
   parts.push(`<path fill="${escapeXml(color.dark)}" shape-rendering="crispEdges" d="${commands.join("")}"/>`);
 
   if (mark) {
+    // 共用函式回傳的是白底板尺寸，放圖案時要扣掉兩側的內距。
     const { width, height, padding } = markLayout(count, cell, mark.ratio);
     const left = (side - width) / 2;
     const top = (side - height) / 2;

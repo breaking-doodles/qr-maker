@@ -1,3 +1,4 @@
+// 用 qr.js 產生 QR Code，檢查 export.js 的尺寸、SVG 內容和下載檔名。
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -9,6 +10,7 @@ const readAsset = (relPath) => readFileSync(new URL(`../${relPath}`, import.meta
 test("qrLayout 在三種尺寸與各版本 QR 格數皆滿足整數格、置中與四格留白", () => {
   assert.deepEqual(sizes, [1024, 2048, 4096]);
   for (const size of sizes) {
+    // QR Code 第 1 版每邊 21 格，每升一版多 4 格，到第 40 版是 177 格。
     for (let count = 21; count <= 177; count += 4) {
       const { cell, side, offset } = qrLayout(size, count);
       assert.equal(Number.isInteger(cell), true);
@@ -16,6 +18,7 @@ test("qrLayout 在三種尺寸與各版本 QR 格數皆滿足整數格、置中�
       assert.equal(side, cell * (count + 8));
       assert.ok(offset >= 0 && offset + side <= size);
 
+      // 剩下的像素如果是奇數，右邊和下邊會各多 1 像素。
       const rightOrBottomExtra = size - side - offset;
       assert.ok(
         Math.abs(offset - rightOrBottomExtra) <= 1,
@@ -54,6 +57,7 @@ test("buildSvg 的單一 path 與 qr.isDark(row, col) 逐格完全一致", () =>
     assert.ok(dMatch, "<path> 必須包含 d 屬性");
     const d = dMatch[1];
 
+    // 把每段矩形路徑還原成方格，才能跟原始 QR Code 逐格比對。
     const grid = Array.from({ length: count }, () => Array(count).fill(false));
     const cmdRegex = /M(\d+) (\d+)h(\d+)v(\d+)h-(\d+)z/g;
     let consumed = 0;
@@ -74,6 +78,7 @@ test("buildSvg 的單一 path 與 qr.isDark(row, col) 逐格完全一致", () =>
       assert.equal(y % cell, 0);
       assert.equal(w % cell, 0);
 
+      // 路徑座標包含左側和上方的留白，換回格子編號時要各扣 4 格。
       const startCol = x / cell - 4;
       const row = y / cell - 4;
       const span = w / cell;
@@ -130,6 +135,7 @@ test("buildSvg 內嵌三種中間圖案皆有白色圓角底板、巢狀 svg，�
     assert.doesNotMatch(svg, /\bsrc=/i);
     assert.doesNotMatch(svg, /\burl\(/i);
 
+    // 命名空間和標題裡的網址都不會載入圖片，先排除再檢查其他網址。
     const withoutRootNsAndTitle = svg
       .replace('xmlns="http://www.w3.org/2000/svg"', "")
       .replace(/<title>[\s\S]*?<\/title>/, "");

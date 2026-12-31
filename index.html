@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- 這裡放 QR Code 設定和預覽區。app.js 處理操作，styles/tool.css 負責版面。 -->
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
@@ -51,6 +52,7 @@
       </fieldset>
       <fieldset>
         <legend class="kit-section"><span>02</span>中間圖案</legend>
+        <!-- 這裡只放「不放」。app.js 會依照 qr.js 的清單補上圖案和配色選項。 -->
         <div class="marks" id="marks">
           <label class="kit-option"><input type="radio" name="mark" value="" checked><span>不放</span></label>
         </div>
@@ -67,8 +69,10 @@
           <label class="kit-option"><input type="radio" name="size" value="4096"><span>4096 px</span></label>
         </div>
       </fieldset>
+      <!-- 沒有錯誤時，標籤內連空格或換行都別放，否則 CSS 的 :empty 會失效。 -->
       <p class="error" role="status"></p>
     </section>
+    <!-- 預覽區要緊接在設定區後面，tool.css 才能用相鄰選擇器切換錯誤提示。 -->
     <section class="preview kit-stage" aria-label="即時預覽">
       <div class="info"><h2>即時預覽</h2><span id="meta"></span></div>
       <canvas width="2048" height="2048" aria-label="QR Code 預覽"></canvas>
