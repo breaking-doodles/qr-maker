@@ -3,6 +3,11 @@ import { markLayout, qrColors } from "./qr.js";
 
 export const sizes = [1024, 2048, 4096];
 
+// 網址欄去掉頭尾空白後剛好是「乖乖」時，觸發綠色零食包彩蛋。
+export function isSnackTrigger(input) {
+  return typeof input === "string" && input.trim() === "乖乖";
+}
+
 // SVG 座標最多留兩位小數，轉回數字可去掉小數尾端多餘的零。
 const fmt = (n) => String(Number(n.toFixed(2)) || 0);
 
