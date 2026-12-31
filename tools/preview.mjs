@@ -1,4 +1,4 @@
-/** 本機預覽：npm start，然後開 http://127.0.0.1:4188/qr-maker/ 。只開給這台電腦。 */
+/** 本機預覽：npm start，然後開 http://127.0.0.1:4191/qr-maker/ 。只開給這台電腦。 */
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
@@ -19,4 +19,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("找不到檔案");
   }
-}).listen(4188, "127.0.0.1", () => console.log("http://127.0.0.1:4188" + base));
+}).listen(4191, "127.0.0.1", () => console.log("http://127.0.0.1:4191" + base));
