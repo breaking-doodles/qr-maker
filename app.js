@@ -1,6 +1,12 @@
 // 串接 index.html 的設定和預覽。qr.js 負責畫圖，export.js 負責尺寸、SVG 和檔名。
 import { normalizeUrl, qrMarks, qrColors, makeQR, loadImage, drawQR } from "./qr.js";
-import { qrLayout, buildSvg, qrFileName } from "./export.js";
+import { qrLayout, buildSvg, qrFileName, isSnackTrigger } from "./export.js";
+
+// 乖乖彩蛋圖檔與外觀設定（圖檔原始尺寸為 168 × 208）。
+const SNACK_SRC = "assets/mascots/snack-bag.svg";
+const SNACK_RATIO = 168 / 208;
+const SNACK_BG = "#f6f8f7";
+const SNACK_MESSAGE = "這包掃不出來，但機器會乖。";
 
 const get = (id) => document.getElementById(id);
 const panel = document.querySelector(".panel");
@@ -129,6 +135,7 @@ function clearCanvas() {
 
 function showFailure(message, invalidUrl = false) {
   urlInput.setAttribute("aria-invalid", String(invalidUrl));
+  errorEl.classList.remove("is-snack");
   errorEl.textContent = message;
   canvas.setAttribute("aria-busy", "false");
   canvas.setAttribute("aria-label", message);
@@ -141,17 +148,62 @@ async function update() {
   currentState = null;
   setExportsEnabled(false);
   errorEl.textContent = "";
+  errorEl.classList.remove("is-snack");
   clearActionStatus();
   canvas.setAttribute("aria-busy", "true");
 
   const rawUrl = urlInput.value;
-  const href = normalizeUrl(rawUrl);
   const markKey = selected("mark");
   const mark = markKey ? qrMarks[markKey] : null;
   const color = qrColors[selected("color")] || qrColors.black;
   const size = Number(selected("size")) || 2048;
 
   metaEl.textContent = `${size} × ${size} px · 容錯 ${mark ? "H" : "M"}`;
+
+  if (isSnackTrigger(rawUrl)) {
+    urlInput.setAttribute("aria-invalid", "false");
+    clearCanvas();
+    let snackImage;
+    try {
+      snackImage = await getMarkImage(SNACK_SRC);
+    } catch {
+      if (ticket !== revision) return;
+      showFailure("圖案載入失敗，請稍後再試。");
+      return;
+    }
+    if (ticket !== revision) return;
+
+    try {
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("無法取得畫布繪圖環境。");
+      ctx.resetTransform();
+      ctx.fillStyle = SNACK_BG;
+      ctx.fillRect(0, 0, size, size);
+      // 依原圖比例置中畫出大零食包，高度占畫布 72%。
+      const height = Math.round(size * 0.72);
+      const width = Math.round(height * SNACK_RATIO);
+      ctx.drawImage(
+        snackImage,
+        Math.round((size - width) / 2),
+        Math.round((size - height) / 2),
+        width,
+        height
+      );
+    } catch {
+      showFailure("無法繪製乖乖預覽，請改選較小尺寸或重新整理頁面。");
+      return;
+    }
+
+    errorEl.classList.add("is-snack");
+    errorEl.textContent = SNACK_MESSAGE;
+    canvas.setAttribute("aria-busy", "false");
+    canvas.setAttribute("aria-label", "乖乖綠色零食包預覽");
+    return;
+  }
+
+  const href = normalizeUrl(rawUrl);
 
   if (!href) {
     showFailure(rawUrl.trim() ? "請輸入有效的 HTTP 或 HTTPS 網址。" : "請輸入網址。", true);

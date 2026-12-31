@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { makeQR, qrColors, qrMarks } from "../qr.js";
-import { sizes, qrLayout, escapeXml, qrFileName, embedSvgMark, buildSvg } from "../export.js";
+import { sizes, isSnackTrigger, qrLayout, escapeXml, qrFileName, embedSvgMark, buildSvg } from "../export.js";
 
 const readAsset = (relPath) => readFileSync(new URL(`../${relPath}`, import.meta.url), "utf8");
 
@@ -197,4 +197,25 @@ test("qrFileName 依主機名稱產生 PNG 與 SVG 檔名並處理特殊主機�
   assert.ok(ipv6Name.startsWith("亂入中QRCode-"));
   assert.ok(ipv6Name.endsWith(".png"));
   assert.doesNotMatch(ipv6Name, /[:\[\]<>:"/\\|?*]/);
+});
+
+test("isSnackTrigger 只在去掉頭尾空白後剛好是「乖乖」時回傳 true", () => {
+  for (const hit of ["乖乖", " 乖乖 ", "\t乖乖\n", "　乖乖　"]) {
+    assert.equal(isSnackTrigger(hit), true, `${JSON.stringify(hit)} 應觸發彩蛋`);
+  }
+  for (const miss of [
+    "",
+    "   ",
+    "乖",
+    "乖乖乖",
+    "乖 乖",
+    "https://乖乖",
+    "乖乖/",
+    "https://example.com/",
+    null,
+    undefined,
+    123,
+  ]) {
+    assert.equal(isSnackTrigger(miss), false, `${JSON.stringify(miss)} 不應觸發彩蛋`);
+  }
 });

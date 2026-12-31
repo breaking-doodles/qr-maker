@@ -46,3 +46,8 @@ test("樣式引用的圖片和字體都存在", () => {
     }
   }
 });
+
+test("乖乖彩蛋圖檔存在，且頁面 HTML 不提示觸發方式", () => {
+  assert.ok(existsSync(url("assets/mascots/snack-bag.svg")));
+  assert.doesNotMatch(html, /乖乖/);
+});

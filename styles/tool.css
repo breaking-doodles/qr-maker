@@ -86,13 +86,17 @@ legend span { margin-right: 16px; }
 }
 .sizes .kit-option { white-space: nowrap; }
 
-/* 錯誤訊息 */
+/* 錯誤訊息（彩蛋提示共用此區塊，改用青色不當成錯誤） */
 .error:not(:empty) {
   border-left: 4px solid var(--pink);
   padding-left: 10px;
   margin: 8px 0 0;
   font-size: 14px;
   font-weight: 700;
+}
+.error.is-snack:not(:empty) {
+  border-left-color: var(--deep-teal);
+  color: var(--teal-ink);
 }
 .error:empty { margin: 0; }
 .kit-empty { display: none; }
@@ -129,15 +133,15 @@ legend span { margin-right: 16px; }
   background: url(../assets/shapes/rings-cluster.svg) right -100px bottom / 450px auto no-repeat;
   filter: brightness(0) invert(1);
 }
-/* 錯誤時隱藏畫布與背景裝飾，改顯示空狀態提示並保留原本高度 */
-.panel:has(.error:not(:empty)) + .preview:has(#download-png:disabled)::before,
-.panel:has(.error:not(:empty)) + .preview:has(#download-png:disabled)::after {
+/* 錯誤時隱藏畫布與背景裝飾，改顯示空狀態提示並保留原本高度（彩蛋時保留畫布） */
+.panel:has(.error:not(:empty):not(.is-snack)) + .preview:has(#download-png:disabled)::before,
+.panel:has(.error:not(:empty):not(.is-snack)) + .preview:has(#download-png:disabled)::after {
   display: none;
 }
-.panel:has(.error:not(:empty)) + .preview:has(#download-png:disabled) canvas {
+.panel:has(.error:not(:empty):not(.is-snack)) + .preview:has(#download-png:disabled) canvas {
   visibility: hidden;
 }
-.panel:has(.error:not(:empty)) + .preview:has(#download-png:disabled) .kit-empty {
+.panel:has(.error:not(:empty):not(.is-snack)) + .preview:has(#download-png:disabled) .kit-empty {
   display: grid;
   grid-area: 2 / 1;
   max-width: min(100%, 20em);
