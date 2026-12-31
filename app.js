@@ -1,3 +1,4 @@
+// 串接 index.html 的設定和預覽。qr.js 負責畫圖，export.js 負責尺寸、SVG 和檔名。
 import { normalizeUrl, qrMarks, qrColors, makeQR, loadImage, drawQR } from "./qr.js";
 import { qrLayout, buildSvg, qrFileName } from "./export.js";
 
@@ -14,6 +15,7 @@ const downloadPngBtn = get("download-png");
 const downloadSvgBtn = get("download-svg");
 const copyBtn = get("copy");
 
+// 能複製文字的瀏覽器不一定能寫入圖片，兩個介面都要檢查。
 const canCopyImage =
   typeof ClipboardItem !== "undefined" && typeof navigator.clipboard?.write === "function";
 copyBtn.hidden = !canCopyImage;
@@ -61,6 +63,7 @@ const selected = (name) => document.querySelector(`input[name="${name}"]:checked
 const imageCache = new Map();
 const svgCache = new Map();
 
+// 兩份快取都存 Promise，同一張圖還在載入時，後續操作可以一起等。
 function getMarkImage(src) {
   if (!imageCache.has(src)) {
     const task = loadImage(src).catch((err) => {
@@ -88,6 +91,7 @@ function getMarkSvg(src) {
   return svgCache.get(src);
 }
 
+// 每次更新都換一個編號。等圖案或剪貼簿操作完成後，只顯示最新一輪的結果。
 let revision = 0;
 let currentState = null;
 let copyTimer = 0;
@@ -98,6 +102,7 @@ function clearActionStatus() {
   copyStatusEl.textContent = "";
 }
 
+// 預設短暫顯示訊息。傳入 persist 時，訊息會保留到下次清除。
 function showActionStatus(message, persist = false) {
   clearActionStatus();
   copyStatusEl.textContent = message;
@@ -130,6 +135,7 @@ function showFailure(message, invalidUrl = false) {
   clearCanvas();
 }
 
+// 重畫前先停用輸出，等畫布和下載用的資料都準備好才開放操作。
 async function update() {
   const ticket = ++revision;
   currentState = null;
@@ -174,6 +180,7 @@ async function update() {
   if (mark) {
     clearCanvas(); // 圖案還在載入時，不留下舊網址的 QR Code。
     try {
+      // 畫布要用圖片物件，下載 SVG 則要把圖案原文嵌進檔案。
       [markImage, markSvg] = await Promise.all([getMarkImage(mark.src), getMarkSvg(mark.src)]);
     } catch {
       if (ticket !== revision) return;
@@ -189,6 +196,7 @@ async function update() {
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("無法取得畫布繪圖環境。");
     ctx.resetTransform();
+    // 整數格不一定剛好鋪滿畫布，先替四周剩下的像素補底色。
     ctx.fillStyle = color.light;
     ctx.fillRect(0, 0, size, size);
     drawQR(ctx, qr, {
@@ -229,6 +237,7 @@ function triggerDownload(blob, fileName) {
   link.download = fileName;
   link.href = objectUrl;
   link.click();
+  // 留 30 秒讓瀏覽器開始下載，再釋放這個暫時網址。
   setTimeout(() => URL.revokeObjectURL(objectUrl), 30000);
 }
 
@@ -277,6 +286,7 @@ copyBtn.addEventListener("click", async () => {
   }
 });
 
+// 直接指定輸入框的值不會觸發 input 事件，要主動更新預覽。
 function applyPreset(url) {
   urlInput.value = url;
   update();
