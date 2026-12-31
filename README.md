@@ -61,7 +61,7 @@ flowchart LR
 線上版直接開 https://breaking-doodles.github.io/qr-maker/ 。要在自己電腦上改，需要 **Node.js 20 以上**，不用安裝套件。
 
 ```powershell
-npm start    # 本機預覽，開啟 http://127.0.0.1:4188/qr-maker/
+npm start    # 本機預覽，開啟 http://127.0.0.1:4191/qr-maker/
 npm test     # 執行檢查
 ```
 
