@@ -67,8 +67,8 @@
   {
     "local": "404.html",
     "brand": "templates/404/index.html",
-    "sha256": "2a116feae2a4001ffa7d13f453c3d3f51045e83151959ebdbefd31acb53000c5",
-    "localSha256": "64bf6506f13e42bcc09a845a1f0a7d4db078fe0b10fe0a64d49398293fd17396"
+    "sha256": "9ca6b9348a985c06d3c9394e15138f386c894dd483f74a1a269676702c53d983",
+    "localSha256": "8e39bebf3b27e17543b15f82b0d48d5b7af91b755f85a941426b11d6c0e7ad83"
   },
   {
     "local": "assets/shapes/arrow-long.svg",
